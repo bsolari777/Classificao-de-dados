@@ -1,0 +1,6 @@
+﻿*.class
+bin/
+out/
+__pycache__/
+*.csv.bak
+resultados/
