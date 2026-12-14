@@ -1,3 +1,25 @@
+# Prática de algoritmos de ordenação
+
+A atividade implementa quatro variações de ordenação em Java:
+
+- [ShakeSort](src/ShakeSort.java) alterna varreduras nos dois sentidos.
+- [HeapSort](src/HeapSort.java) ajusta a heap de forma iterativa.
+- [QuickSort](src/QuickSort.java) usa a mediana entre o primeiro, o central e o último elemento como pivô.
+- [BucketSort](src/BucketSort.java) distribui os inteiros em baldes e ordena cada balde por inserção.
+
+## Como executar
+
+Com o JDK instalado, abra o terminal na pasta `Pratica_ordenadores`:
+
+```bash
+javac -encoding UTF-8 -d out src/*.java
+java -cp out Main
+```
+
+O [programa de exemplo](src/Main.java) aplica os quatro algoritmos a cópias do mesmo vetor. Todos devem imprimir `[-2, 1, 3, 3, 5, 7, 8, 10]`.
+
+## Enunciado original
+
 **Atividade Prática de Programação em Java \- *Ordenadores***  
 \[1\]
 

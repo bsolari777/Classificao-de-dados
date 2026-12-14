@@ -1,30 +1,27 @@
-# TP3 - Autocomplete com Trie
+# TP3 — Autocomplete com Trie
 
-Trabalho Prático 3 da disciplina de Algoritmos e Classificação de Dados, do curso de Engenharia de Computação da UNIPAMPA.
-
-## Objetivo
-
-Desenvolver um sistema de busca e autocomplete de palavras em inglês utilizando a estrutura de dados Trie (árvore de prefixos). A estrutura permite compartilhar os prefixos das palavras e realizar buscas sem percorrer todo o dicionário.
-
-## Funcionalidades
-
-- Carregamento de palavras a partir de um arquivo `.txt`;
-- Busca de palavras no dicionário;
-- Autocomplete com até 10 sugestões a partir de um prefixo;
-- Cadastro de novas palavras;
-- Validação das entradas.
-
-As novas palavras cadastradas ficam armazenadas na memória durante a execução do programa.
+Trabalho de **Bruno Solari e Thales Kun Sales**. O programa usa uma Trie (árvore de prefixos) para buscar palavras e sugerir até dez termos em inglês. Palavras que começam com as mesmas letras compartilham um trecho do caminho na árvore.
 
 ## Como executar
 
-É necessário ter o JDK instalado. A partir da pasta `TP3-Trie`, execute os comandos:
+Com o JDK instalado, abra o terminal na pasta `classificacao-tp3` e execute:
 
 ```bash
-javac src/*.java
-java -cp src Main
+cd TP3-Trie
+javac -encoding UTF-8 -d out src/*.java
+java -cp out Main
 ```
 
-## Base de palavras
+Execute o programa a partir de `TP3-Trie`, pois o dicionário é carregado pelo caminho relativo [dados/words.txt](TP3-Trie/dados/words.txt). O arquivo vem do repositório [English Words](https://github.com/dwyl/english-words).
 
-O dicionário utilizado é o arquivo `words_alpha.txt`, disponibilizado pelo repositório [English Words](https://github.com/dwyl/english-words), renomeado para `words.txt` no projeto. A implementação trabalha com as 26 letras do alfabeto inglês.
+## Demonstração pelo menu
+
+| Opção | Exemplo | Resultado |
+| --- | --- | --- |
+| 1 — Buscar palavra | `apple` | Informa se a palavra completa está no dicionário. |
+| 2 — Autocomplete | `app` | Mostra até dez palavras que começam com o prefixo. |
+| 3 — Cadastrar palavra | `trieteste` | Insere uma nova entrada em memória durante a execução. |
+
+A [Trie](TP3-Trie/src/Trie.java) remove os espaços das pontas, converte para minúsculas e aceita apenas letras de `a` a `z`. A busca segue uma letra por vez, e o campo `fimPalavra` do [nó](TP3-Trie/src/TrieNode.java) indica quando o caminho corresponde a uma palavra completa.
+
+[Relatório](Relatorio%26UML%26Representacao/TP3%20%E2%80%93%20Autocomplete%20de%20palavras%20em%20ingl%C3%AAs%20com%20Trie.pdf) · [Diagrama UML](Relatorio%26UML%26Representacao/UMLtrie.png)

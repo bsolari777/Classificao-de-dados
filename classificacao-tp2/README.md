@@ -1,29 +1,32 @@
-# TP2 - Algoritmos e Classificação de Dados
+# TP2 — Algoritmos de grafos
 
-Implementação em Java das representações de grafo (modelo UML da disciplina) e dos algoritmos
-estudados em aula, com menu de demonstração, testes automáticos e o experimento LA × MA para
-Bellman-Ford e Dijkstra (com script de boxplots e testes de hipótese).
+Trabalho de **Bruno Solari e Thales Kun**. Implementa em Java nove algoritmos de grafos com lista e matriz de adjacência. O experimento compara o desempenho de Bellman-Ford e Dijkstra nas duas representações.
 
-Requisitos: **Java 11+** (testado no 21). Para a análise: **Python 3** com `pandas matplotlib scipy`.
+## Como executar
 
-## Como rodar
+Use um **JDK 11 ou superior** e abra o terminal na pasta `classificacao-tp2`. No Linux:
 
 ```bash
-./compilar.sh                      # Windows: compilar.bat
-./executar.sh                      # menu interativo        (Windows: executar.bat)
-./executar.sh testes               # 71 verificações de corretude
-./executar.sh exemplos             # roda os 9 algoritmos nos grafos dos slides
-./executar.sh executar BF dados/sample500-249500.gr MA      # algoritmo + arquivo + representação
-./executar.sh executar FF dados/sample100-1980.gr LA 1 100  # origem 1, destino 100
-./executar.sh experimento --execucoes 30 --aquecimento 3 --saida resultados
-python3 analise/analisar_resultados.py resultados            # boxplots + testes de hipótese
+bash compilar.sh
+bash executar.sh
 ```
 
-Sem os scripts: `javac -encoding UTF-8 -d out $(find src -name "*.java")` e `java -cp out app.Main`.
-Em IDE (NetBeans/IntelliJ/VS Code): marque `src/` como pasta de fontes, classe principal `app.Main`,
-diretório de trabalho = raiz do projeto (para achar a pasta `dados/`).
+No menu, as opções **6** (Bellman-Ford) e **7** (Dijkstra) exibem exemplos nas duas representações. A opção **14** roda as verificações automáticas.
+
+Também é possível executar pelo terminal:
+
+```bash
+bash executar.sh testes
+bash executar.sh exemplos
+bash executar.sh executar BF dados/sample500-249500.gr MA
+bash executar.sh executar FF dados/sample100-1980.gr LA 1 100
+```
+
+No Windows, use `compilar.bat` e `executar.bat` com os mesmos argumentos. Em uma IDE, configure `src/` como pasta de fontes, `app.Main` como classe principal e `classificacao-tp2` como diretório de trabalho.
 
 Siglas aceitas na linha de comando: `BFS DFS TOPO KRUSKAL PRIM BF DIJKSTRA FW FF`.
+
+[Relatório](Relatorio%26Apresentacao/relatorio_TP2.pdf) · [Slides](Relatorio%26Apresentacao/TP2_apresentacao.pdf)
 
 ## Menu
 
@@ -96,7 +99,17 @@ numeram as linhas conforme os pseudocódigos dos slides.
 
 ## Experimento
 
-`experimento` (ou opção 13): para cada um dos 15 arquivos constrói LA e MA (medindo a memória de cada
+No Linux, após compilar, gere as medições e analise os CSVs com Python 3:
+
+```bash
+bash executar.sh experimento --execucoes 30 --aquecimento 3 --saida resultados
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy pandas matplotlib scipy
+python analise/analisar_resultados.py resultados
+```
+
+O comando `experimento` (também acessível pela opção 13 do menu) funciona assim: para cada um dos 15 arquivos constrói LA e MA (medindo a memória de cada
 uma), confere que BF e Dijkstra produzem as mesmas distâncias em LA e MA, faz um aquecimento global do
 JIT (~3 s) + `--aquecimento` rodadas descartadas por arquivo e depois `--execucoes` rodadas medidas
 (≥ 10). Em cada rodada as 4 combinações algoritmo × representação rodam em ordem aleatória (semente

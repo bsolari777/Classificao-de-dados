@@ -1,64 +1,38 @@
-# TP1 - Algoritmos e Classificação de Dados
+# TP1 — Algoritmos de ordenação
 
-Implementação e análise de desempenho de 10 algoritmos de ordenação em Java.
+Trabalho de **Bruno Solari e Thales Kun**. Compara dez algoritmos de ordenação em Java com vetores crescentes, decrescentes e aleatórios de mil a um milhão de elementos.
 
-## Estrutura
+- **Por comparação** — BubbleSort, InsertionSort, SelectionSort, ShellSort, HeapSort, MergeSort e QuickSort.
+- **Sem comparação de chaves** — CountingSort, RadixSort e BucketSort.
 
-- `Ordenadores.java` — implementação dos 10 algoritmos (7 de comparação + 3 de tempo linear)
-- `TesteCorretude.java` — verificação de corretude (vetores pequenos, compara com `Arrays.sort()`)
-- `ExperimentoDesempenho.java` — mede o tempo de execução e gera `resultados.csv`
-- `analise.py` — lê `resultados.csv` e gera estatísticas + gráficos
-- `resultados.csv` — tempos individuais de todas as execuções
-- `analise/` — saída do `analise.py` (estatísticas e gráficos)
+## Teste de corretude
 
-## 1. Verificar corretude dos algoritmos
+Com o JDK instalado, execute os comandos na pasta `classificacao-tp1`:
 
 ```bash
-javac *.java
-java TesteCorretude
+javac -encoding UTF-8 -d out *.java
+java -cp out TesteCorretude
 ```
 
-## 2. Rodar os experimentos de desempenho
+O [teste](TesteCorretude.java) compara a saída dos algoritmos com `Arrays.sort()` em casos pequenos, incluindo vetores com elementos repetidos. É a forma mais rápida de demonstrar o trabalho no terminal.
+
+## Experimento de desempenho
+
+Depois de compilar, execute `java -cp out ExperimentoDesempenho` na mesma pasta. O [programa](ExperimentoDesempenho.java) grava os tempos de cada execução, em nanossegundos, e sobrescreve `resultados.csv`.
+
+São feitas 30 repetições para vetores de 1.000 e 10.000 elementos e 10 repetições para 100.000 e 1.000.000. No tamanho de um milhão, a configuração pula BubbleSort, InsertionSort e SelectionSort devido ao custo desses algoritmos.
+
+## Gráficos e relatório
+
+Para gerar gráficos com os dados já coletados no Linux:
 
 ```bash
-javac *.java
-java ExperimentoDesempenho
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pandas matplotlib
+python analise.py resultados_Bruno.csv
 ```
 
-Gera/sobrescreve `resultados.csv` (tempos em nanossegundos).
+O [script](analise.py) aceita também o `resultados.csv` gerado em uma nova coleta. Os gráficos em PNG são salvos em `analise/`, ao lado do CSV utilizado.
 
-**Para mudar os tamanhos testados**, edite em `ExperimentoDesempenho.java`:
-```java
-private static final int[] TAMANHOS = {1_000, 10_000, 100_000, 1_000_000};
-```
-
-Em 100.000 elementos ou menos, roda 30 repetições por configuração; em 1.000.000,
-10 repetições (os algoritmos O(n²) ficam lentos nesse tamanho). Para pular alguma
-combinação específica que estiver demorando demais, adicione em `PULAR`:
-```java
-PULAR.add("bubbleSort:1000000");
-```
-
-O CSV grava (com flush) a cada repetição — pode interromper com `Ctrl+C` a qualquer
-momento sem perder o que já rodou.
-
-## 3. Gerar estatísticas e gráficos
-
-Precisa de `pandas` e `matplotlib`:
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install pandas matplotlib
-```
-
-Depois, sempre que quiser gerar os gráficos:
-```bash
-source venv/bin/activate
-python3 analise.py resultados.csv
-```
-
-Gera em `analise/`:
-- `estatisticas.csv` — média, mediana, mínimo, máximo e desvio-padrão por configuração
-- `dispersao_tempo_vs_tamanho.png` — tempo médio vs. tamanho (log-log)
-- `barras_tempo_medio.png` — comparação entre algoritmos no maior tamanho testado
-- `boxplot_tempo.png` — distribuição dos tempos no maior tamanho testado
+[Relatório](Relatorio%26Apresentacao/Classificacao_TP1%20.pdf) · [Slides](Relatorio%26Apresentacao/TP1.pdf)
